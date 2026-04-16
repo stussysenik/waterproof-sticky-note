@@ -1,0 +1,84 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+node_modules/
+vendor/bundle/
+vendor/node_modules/
+
+# Bundler
+.bundle/
+vendor/bundle
+
+# Production
+public/assets/
+public/packs/
+public/packs-test/
+
+# Storage
+storage/
+!.gitkeep
+
+# Environment
+.env
+.env.local
+.env.production
+.env.test
+.env.*.local
+
+# Keys
+config/credentials.yml.enc
+config/master.key
+
+# Logs
+log/*.log
+log/**/*.log
+tmp/log/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# Test
+coverage/
+
+# Build artifacts
+public/packs
+public/packs-test
+node_modules
+yarn-error.log
+yarn-debug.log*
+.yarn-integrity
+
+# Temp
+tmp/cache/
+tmp/pids/
+tmp/sockets/
+tmp/webpacker/
+
+# Vercel
+.vercel
+
+# Python (for Fortran simulation later)
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv
+venv/
+ENV/
+
+# Common Lisp
+*.lisp,
+*.fasl
+*.dfsl

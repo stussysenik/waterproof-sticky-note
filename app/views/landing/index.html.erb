@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AquaNote - Waterproof Sticky Notes That Survive Anything</title>
+  <meta name="description" content="Indestructible waterproof sticky notes for creative professionals, shower use, and industrial applications. Paper-like feel, bulletproof durability.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --color-deep-ocean: #0a1628;
+      --color-ocean-blue: #1e3a5f;
+      --color-aqua: #00d4ff;
+      --color-seafoam: #7fecad;
+      --color-coral: #ff6b6b;
+      --color-sand: #f7f4ed;
+      --color-cream: #fff9f0;
+      --font-display: 'Georgia', serif;
+      --font-body: 'Helvetica Neue', sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--color-deep-ocean);
+      color: var(--color-sand);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Animated water background */
+    .water-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: 
+        radial-gradient(ellipse at 20% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(127, 236, 173, 0.1) 0%, transparent 50%),
+        linear-gradient(180deg, var(--color-deep-ocean) 0%, #0d1f35 100%);
+    }
+
+    .water-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      animation: shimmer 8s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    header {
+      padding: 2rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--color-sand);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-aqua);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 5%;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      display: block;
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: rgba(247, 244, 237, 0.8);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* Sticky note visual */
+    .sticky-note {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(145deg, #fff9f0, #f0e6d3);
+      border-radius: 4px;
+      box-shadow: 
+        8px 8px 20px rgba(0, 0, 0, 0.3),
+        -2px -2px 10px rgba(255, 255, 255, 0.1);
+      margin: 3rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--color-deep-ocean);
+      transform: rotate(-3deg);
+      transition: transform 0.5s ease;
+      position: relative;
+    }
+
+    .sticky-note::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 20px;
+      background: linear-gradient(to bottom, rgba(255, 200, 100, 0.6), transparent);
+      border-radius: 50%;
+    }
+
+    .sticky-note:hover {
+      transform: rotate(2deg) scale(1.05);
+    }
+
+    /* CTA Buttons */
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      color: var(--color-deep-ocean);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 2px solid var(--color-aqua);
+      color: var(--color-aqua);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    /* Features Grid */
+    .features {
+      padding: 6rem 5%;
+      background: rgba(10, 22, 40, 0.8);
+    }
+
+    .features h2 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: linear-gradient(145deg, rgba(30, 58, 95, 0.5), rgba(10, 22, 40, 0.8));
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--color-aqua);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--color-seafoam);
+    }
+
+    .feature-card p {
+      color: rgba(247, 244, 237, 0.7);
+      font-size: 0.95rem;
+    }
+
+    /* Use Cases */
+    .use-cases {
+      padding: 6rem 5%;
+    }
+
+    .use-cases h2 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .use-cases > p {
+      text-align: center;
+      color: rgba(247, 244, 237, 0.7);
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .case-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .case-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .case-card:hover img {
+      transform: scale(1.1);
+    }
+
+    .case-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 22, 40, 0.95), transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+    }
+
+    .case-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .case-card p {
+      color: rgba(247, 244, 237, 0.8);
+      font-size: 0.9rem;
+    }
+
+    /* Grades Section */
+    .grades {
+      padding: 6rem 5%;
+      background: rgba(10, 22, 40, 0.8);
+    }
+
+    .grades h2 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .grades > p {
+      text-align: center;
+      color: rgba(247, 244, 237, 0.7);
+      margin-bottom: 3rem;
+    }
+
+    .grades-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .grade-tab {
+      padding: 1rem 2rem;
+      background: transparent;
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      border-radius: 50px;
+      color: var(--color-sand);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .grade-tab:hover,
+    .grade-tab.active {
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      color: var(--color-deep-ocean);
+      border-color: transparent;
+    }
+
+    .grade-content {
+      display: none;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .grade-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grade-content h3 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--color-seafoam);
+    }
+
+    .grade-content ul {
+      list-style: none;
+      text-align: left;
+      display: inline-block;
+    }
+
+    .grade-content li {
+      padding: 0.5rem 0;
+      padding-left: 2rem;
+      position: relative;
+    }
+
+    .grade-content li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--color-aqua);
+    }
+
+    /* Waitlist Section */
+    .waitlist {
+      padding: 6rem 5%;
+      text-align: center;
+    }
+
+    .waitlist h2 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .waitlist > p {
+      color: rgba(247, 244, 237, 0.8);
+      margin-bottom: 2rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .waitlist-form {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .waitlist-form input {
+      width: 100%;
+      padding: 1.25rem 1.5rem;
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      border-radius: 50px;
+      background: rgba(10, 22, 40, 0.8);
+      color: var(--color-sand);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .waitlist-form input::placeholder {
+      color: rgba(247, 244, 237, 0.5);
+    }
+
+    .waitlist-form input:focus {
+      border-color: var(--color-aqua);
+    }
+
+    .waitlist-form button {
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .waitlist-form .success-message {
+      color: var(--color-seafoam);
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+
+    .waitlist-form .error-message {
+      color: var(--color-coral);
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 3rem 5%;
+      text-align: center;
+      border-top: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    footer p {
+      color: rgba(247, 244, 237, 0.5);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .hero {
+        min-height: 70vh;
+      }
+
+      .sticky-note {
+        width: 150px;
+        height: 150px;
+        font-size: 1.2rem;
+      }
+
+      .cta-group {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="water-bg"></div>
+  
+  <header>
+    <div class="logo">AquaNote</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#usecases">Use Cases</a></li>
+        <li><a href="#grades">Grades</a></li>
+        <li><a href="#waitlist">Join Waitlist</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Sticky Notes That<br><span>Survive Anything</span></h1>
+      <p>Indestructible waterproof sticky notes with the paper-like feel you love. From shower thoughts to chemical plants, AquaNote sticks when others fail.</p>
+      
+      <div class="sticky-note">
+        💧 ✓
+      </div>
+      
+      <div class="cta-group">
+        <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
+        <a href="#features" class="btn btn-secondary">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2>Why AquaNote?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💧</div>
+        <h3>100% Waterproof</h3>
+        <p>Submerge it, splash it, sweat on it—AquaNote stays put and writable in any wet environment.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✋</div>
+        <h3>Paper-Like Feel</h3>
+        <p>Our proprietary synthetic paper feels exactly like real paper. Write, erase, repeat.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <h3>Flame-Resistant</h3>
+        <p>Industrial-grade variants rated for high-heat environments. Safety certified.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧪</div>
+        <h3>Chemical Resistant</h3>
+        <p>Handles solvents, oils, and acids that destroy ordinary sticky notes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌡️</div>
+        <h3>Extreme Temps</h3>
+        <p>From -20°C to 120°C, AquaNote performs in freezing cold and scorching heat.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💪</div>
+        <h3>Tear-Proof</h3>
+        <p>Rip-resistant synthetic construction means your notes last as long as you need.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="use-cases" id="usecases">
+    <h2>Built for Every Environment</h2>
+    <p>Whether you're in the shower or on the factory floor, AquaNote delivers.</p>
+    <div class="cases-grid">
+      <div class="case-card">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg, #1e3a5f, #0a1628);display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:4rem;">🚿</span>
+        </div>
+        <div class="case-overlay">
+          <h3>Shower & Bath</h3>
+          <p>Capture brilliant ideas in the shower without soggy notes. Water-resistant for steamy bathrooms.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg, #2d5a7b, #1e3a5f);display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:4rem;">🎨</span>
+        </div>
+        <div class="case-overlay">
+          <h3>Creative Professionals</h3>
+          <p>Artists, designers, and writers who need reliable notes near water, paint, or creative spaces.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg, #ff6b6b, #8b4513);display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:4rem;">🏭</span>
+        </div>
+        <div class="case-overlay">
+          <h3>Industrial & Manufacturing</h3>
+          <p>Chemical plants, refineries, and factories need durable notes that survive harsh conditions.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg, #7fecad, #00d4ff);display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:4rem;">🏕️</span>
+        </div>
+        <div class="case-overlay">
+          <h3>Outdoor & Adventure</h3>
+          <p>Hiking, camping, and sports. Notes that stick through rain, sweat, and terrain.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grades" id="grades">
+    <h2>Three Grades, One Promise</h2>
+    <p>Choose the right AquaNote for your environment.</p>
+    
+    <div class="grades-tabs">
+      <button class="grade-tab active" onclick="showGrade('standard')">Standard</button>
+      <button class="grade-tab" onclick="showGrade('industrial')">Industrial</button>
+      <button class="grade-tab" onclick="showGrade('flame')">Flame-Proof</button>
+    </div>
+
+    <div id="standard" class="grade-content active">
+      <h3>AquaNote Standard</h3>
+      <p style="margin-bottom:1.5rem;">Perfect for everyday use—showers, kitchens, and creative spaces.</p>
+      <ul>
+        <li>Waterproof BOPP synthetic paper</li>
+        <li>Acrylic adhesive (removable, no residue)</li>
+        <li>Paper-like texture and writing feel</li>
+        <li>Works in temps from 0°C to 60°C</li>
+        <li>UV-resistant coating</li>
+      </ul>
+    </div>
+
+    <div id="industrial" class="grade-content">
+      <h3>AquaNote Industrial</h3>
+      <p style="margin-bottom:1.5rem;">Built for manufacturing, chemical plants, and demanding environments.</p>
+      <ul>
+        <li>PET-based synthetic paper (stronger)</li>
+        <li>Industrial-grade acrylic adhesive</li>
+        <li>Chemical-resistant coating</li>
+        <li>Works in temps from -20°C to 100°C</li>
+        <li>Extended UV resistance</li>
+        <li>Thicker construction for durability</li>
+      </ul>
+    </div>
+
+    <div id="flame" class="grade-content">
+      <h3>AquaNote Flame-Proof</h3>
+      <p style="margin-bottom:1.5rem;">Certified flame-resistant for high-heat and safety-critical applications.</p>
+      <ul>
+        <li>FR-rated synthetic substrate</li>
+        <li>Flame-retardant adhesive coating</li>
+        <li>Self-extinguishing properties</li>
+        <li>Works in temps up to 120°C</li>
+        <li>Meets industrial safety standards</li>
+        <li>Long-term UV and heat resistance</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="waitlist" id="waitlist">
+    <h2>Be First to Know</h2>
+    <p>Join the waitlist for early access and exclusive launch pricing.</p>
+    
+    <form class="waitlist-form" id="waitlist-form">
+      <input type="email" name="email" placeholder="Enter your email" required>
+      <button type="submit" class="btn btn-primary">Join Waitlist</button>
+      <div id="waitlist-message"></div>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 AquaNote. Indestructible ideas, waterproof execution.</p>
+  </footer>
+
+  <script>
+    function showGrade(gradeId) {
+      document.querySelectorAll('.grade-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.grade-tab').forEach(el => el.classList.remove('active'));
+      
+      document.getElementById(gradeId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const email = this.querySelector('input[name="email"]').value;
+      const messageDiv = document.getElementById('waitlist-message');
+      
+      try {
+        const response = await fetch('/waitlist', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Accept': 'application/json'
+          },
+          body: 'email=' + encodeURIComponent(email)
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          messageDiv.innerHTML = '<p class="success-message">' + data.message + '</p>';
+          this.querySelector('input').value = '';
+        } else {
+          messageDiv.innerHTML = '<p class="error-message">' + data.message + '</p>';
+        }
+      } catch (error) {
+        messageDiv.innerHTML = '<p class="error-message">Something went wrong. Please try again.</p>';
+      }
+    });
+  </script>
+</body>
+</html>

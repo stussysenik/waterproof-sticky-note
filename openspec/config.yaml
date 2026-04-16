@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Project: Waterproof Sticky Note - "AquaNote"
+  Tech Stack: Ruby on Rails 8, Fortran (materials simulation), Ada (reliability-critical components), Common Lisp (product DSL/config)
+  Domain: Industrial/consumer waterproof adhesive notes with paper-like feel
+  Target: Creative professionals, shower/bath use, industrial (chemical plants, refineries), flame-proof applications
+  Style: "Data is code" philosophy - product configuration as DSL
+  
+  Key Requirements:
+  - Paper-like feel while being waterproof
+  - Flame-resistant variants for industrial use
+  - Chemical-resistant for harsh environments  
+  - Shopify integration for e-commerce
+  - Manufacturing cost target: <$0.10/sheet at scale
+
+  Conventions:
+  - Semantic versioning with git tags
+  - Conventional commits
+  - Local git for IP protection
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
