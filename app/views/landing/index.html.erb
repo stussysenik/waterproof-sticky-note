@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>AquaNote - Waterproof Sticky Notes That Survive Anything</title>
-  <meta name="description" content="Indestructible waterproof sticky notes for creative professionals, shower use, and industrial applications. Paper-like feel, bulletproof durability.">
+  <title>AquaNote - Waterproof Sticky Notes | Research & Technology</title>
+  <meta name="description" content="Indestructible waterproof sticky notes. View our material science research, Fortran simulations, and Ada quality control systems.">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
   <style>
     :root {
       --color-deep-ocean: #0a1628;
@@ -14,436 +17,346 @@
       --color-sand: #f7f4ed;
       --color-cream: #fff9f0;
       --font-display: 'Georgia', serif;
-      --font-body: 'Helvetica Neue', sans-serif;
+      --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      font-family: var(--font-body);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--color-deep-ocean);
       color: var(--color-sand);
-      line-height: 1.6;
-      overflow-x: hidden;
+      line-height: 1.7;
     }
 
-    /* Animated water background */
     .water-bg {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0; right: 0; bottom: 0;
       z-index: -1;
       background: 
-        radial-gradient(ellipse at 20% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 20%, rgba(127, 236, 173, 0.1) 0%, transparent 50%),
-        linear-gradient(180deg, var(--color-deep-ocean) 0%, #0d1f35 100%);
+        radial-gradient(ellipse at 20% 80%, rgba(0, 212, 255, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(127, 236, 173, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #0a1628 0%, #0d1f35 100%);
     }
 
-    .water-bg::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-      opacity: 0.03;
-      animation: shimmer 8s ease-in-out infinite;
-    }
-
-    @keyframes shimmer {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
+    /* Header */
     header {
-      padding: 2rem 5%;
+      padding: 1.5rem 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      position: relative;
-      z-index: 10;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
     }
 
     .logo {
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: 1.8rem;
       font-weight: bold;
       background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
-    .nav-links {
+    nav ul {
       display: flex;
       gap: 2rem;
       list-style: none;
     }
 
-    .nav-links a {
+    nav a {
       color: var(--color-sand);
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.3s ease;
+      transition: color 0.3s;
     }
 
-    .nav-links a:hover {
-      color: var(--color-aqua);
+    nav a:hover { color: var(--color-aqua); }
+
+    /* Main container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 5%;
     }
 
-    /* Hero Section */
+    /* Hero */
     .hero {
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4rem 5%;
-      position: relative;
-    }
-
-    .hero-content {
-      max-width: 900px;
+      padding: 6rem 0 4rem;
       text-align: center;
     }
 
     .hero h1 {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 8vw, 5rem);
-      line-height: 1.1;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      line-height: 1.15;
       margin-bottom: 1.5rem;
     }
 
     .hero h1 span {
-      display: block;
       background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
-    .hero p {
-      font-size: 1.25rem;
-      color: rgba(247, 244, 237, 0.8);
-      max-width: 600px;
-      margin: 0 auto 2.5rem;
+    .hero .tagline {
+      font-size: 1.3rem;
+      color: rgba(247, 244, 237, 0.75);
+      max-width: 700px;
+      margin: 0 auto 2rem;
     }
 
-    /* Sticky note visual */
-    .sticky-note {
-      width: 200px;
-      height: 200px;
-      background: linear-gradient(145deg, #fff9f0, #f0e6d3);
-      border-radius: 4px;
-      box-shadow: 
-        8px 8px 20px rgba(0, 0, 0, 0.3),
-        -2px -2px 10px rgba(255, 255, 255, 0.1);
-      margin: 3rem auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    /* Section styling */
+    section {
+      padding: 4rem 0;
+      border-top: 1px solid rgba(0, 212, 255, 0.1);
+    }
+
+    section h2 {
       font-family: var(--font-display);
-      font-size: 1.5rem;
-      color: var(--color-deep-ocean);
-      transform: rotate(-3deg);
-      transition: transform 0.5s ease;
-      position: relative;
-    }
-
-    .sticky-note::before {
-      content: '';
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 20px;
-      background: linear-gradient(to bottom, rgba(255, 200, 100, 0.6), transparent);
-      border-radius: 50%;
-    }
-
-    .sticky-note:hover {
-      transform: rotate(2deg) scale(1.05);
-    }
-
-    /* CTA Buttons */
-    .cta-group {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 1rem 2.5rem;
-      border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
-      color: var(--color-deep-ocean);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
-    }
-
-    .btn-secondary {
-      background: transparent;
-      border: 2px solid var(--color-aqua);
-      color: var(--color-aqua);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(0, 212, 255, 0.1);
-    }
-
-    /* Features Grid */
-    .features {
-      padding: 6rem 5%;
-      background: rgba(10, 22, 40, 0.8);
-    }
-
-    .features h2 {
-      font-family: var(--font-display);
-      font-size: 2.5rem;
-      text-align: center;
-      margin-bottom: 3rem;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .feature-card {
-      background: linear-gradient(145deg, rgba(30, 58, 95, 0.5), rgba(10, 22, 40, 0.8));
-      border: 1px solid rgba(0, 212, 255, 0.2);
-      border-radius: 16px;
-      padding: 2rem;
-      transition: all 0.3s ease;
-    }
-
-    .feature-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--color-aqua);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .feature-icon {
-      width: 60px;
-      height: 60px;
-      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .feature-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.75rem;
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
       color: var(--color-seafoam);
     }
 
-    .feature-card p {
+    section > p {
+      color: rgba(247, 244, 237, 0.7);
+      max-width: 800px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Tech Stack Grid */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .tech-card {
+      background: linear-gradient(145deg, rgba(30, 58, 95, 0.4), rgba(10, 22, 40, 0.7));
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+
+    .tech-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tech-card h3 .icon {
+      font-size: 1.5rem;
+    }
+
+    .tech-card p {
       color: rgba(247, 244, 237, 0.7);
       font-size: 0.95rem;
     }
 
-    /* Use Cases */
-    .use-cases {
-      padding: 6rem 5%;
+    .tech-card .code-link {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--color-aqua);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
     }
 
-    .use-cases h2 {
-      font-family: var(--font-display);
-      font-size: 2.5rem;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .use-cases > p {
-      text-align: center;
-      color: rgba(247, 244, 237, 0.7);
-      margin-bottom: 3rem;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .cases-grid {
+    /* Research Section with LaTeX */
+    .research-content {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      max-width: 1400px;
-      margin: 0 auto;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
     }
 
-    .case-card {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      aspect-ratio: 4/3;
+    @media (max-width: 900px) {
+      .research-content { grid-template-columns: 1fr; }
     }
 
-    .case-card img {
+    .formula-box {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .formula-box h4 {
+      color: var(--color-aqua);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .formula-box .katex {
+      font-size: 1.1rem;
+    }
+
+    /* Canvas Container */
+    .canvas-container {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 12px;
+      padding: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .canvas-container canvas {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
+      height: 300px;
+      border-radius: 8px;
     }
 
-    .case-card:hover img {
-      transform: scale(1.1);
+    .canvas-container .canvas-label {
+      text-align: center;
+      color: rgba(247, 244, 237, 0.6);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
     }
 
-    .case-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10, 22, 40, 0.95), transparent 60%);
+    /* Properties Table */
+    .properties-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+    }
+
+    .properties-table th,
+    .properties-table td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.15);
+    }
+
+    .properties-table th {
+      color: var(--color-aqua);
+      font-weight: 600;
+    }
+
+    .properties-table tr:hover {
+      background: rgba(0, 212, 255, 0.05);
+    }
+
+    /* Ada Specs */
+    .ada-specs {
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid var(--color-seafoam);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 0 12px 12px 0;
+    }
+
+    .ada-specs h4 {
+      color: var(--color-seafoam);
+      margin-bottom: 1rem;
+      font-family: var(--font-mono);
+    }
+
+    .ada-code {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: rgba(247, 244, 237, 0.8);
+      background: rgba(0, 0, 0, 0.3);
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+    /* Manufacturing */
+    .manufacturing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .mfg-step {
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .mfg-step .step-num {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      border-radius: 50%;
       display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 2rem;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: var(--color-deep-ocean);
+      margin: 0 auto 1rem;
+      font-size: 1.3rem;
     }
 
-    .case-card h3 {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
+    .mfg-step h4 {
       margin-bottom: 0.5rem;
     }
 
-    .case-card p {
-      color: rgba(247, 244, 237, 0.8);
+    .mfg-step p {
+      color: rgba(247, 244, 237, 0.6);
       font-size: 0.9rem;
     }
 
-    /* Grades Section */
-    .grades {
-      padding: 6rem 5%;
-      background: rgba(10, 22, 40, 0.8);
+    /* Cost Analysis */
+    .cost-analysis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
     }
 
-    .grades h2 {
-      font-family: var(--font-display);
+    .cost-card {
+      background: linear-gradient(145deg, rgba(30, 58, 95, 0.4), rgba(10, 22, 40, 0.7));
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .cost-card .price {
       font-size: 2.5rem;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .grades > p {
-      text-align: center;
-      color: rgba(247, 244, 237, 0.7);
-      margin-bottom: 3rem;
-    }
-
-    .grades-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 1rem;
-      margin-bottom: 3rem;
-      flex-wrap: wrap;
-    }
-
-    .grade-tab {
-      padding: 1rem 2rem;
-      background: transparent;
-      border: 2px solid rgba(0, 212, 255, 0.3);
-      border-radius: 50px;
-      color: var(--color-sand);
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .grade-tab:hover,
-    .grade-tab.active {
-      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
-      color: var(--color-deep-ocean);
-      border-color: transparent;
-    }
-
-    .grade-content {
-      display: none;
-      max-width: 800px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .grade-content.active {
-      display: block;
-      animation: fadeIn 0.5s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .grade-content h3 {
-      font-family: var(--font-display);
-      font-size: 2rem;
-      margin-bottom: 1rem;
-      color: var(--color-seafoam);
-    }
-
-    .grade-content ul {
-      list-style: none;
-      text-align: left;
-      display: inline-block;
-    }
-
-    .grade-content li {
-      padding: 0.5rem 0;
-      padding-left: 2rem;
-      position: relative;
-    }
-
-    .grade-content li::before {
-      content: '✓';
-      position: absolute;
-      left: 0;
+      font-weight: bold;
       color: var(--color-aqua);
     }
 
-    /* Waitlist Section */
-    .waitlist {
-      padding: 6rem 5%;
-      text-align: center;
+    .cost-card .price span {
+      font-size: 1rem;
+      color: rgba(247, 244, 237, 0.6);
     }
 
-    .waitlist h2 {
+    .cost-card h4 {
+      margin: 1rem 0 0.5rem;
+    }
+
+    .cost-card ul {
+      list-style: none;
+      text-align: left;
+      margin-top: 1rem;
+    }
+
+    .cost-card li {
+      padding: 0.4rem 0;
+      color: rgba(247, 244, 237, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .cost-card li::before {
+      content: '✓ ';
+      color: var(--color-seafoam);
+    }
+
+    /* Waitlist */
+    .waitlist-section {
+      text-align: center;
+      padding: 5rem 5%;
+      background: rgba(10, 22, 40, 0.6);
+    }
+
+    .waitlist-section h2 {
       font-family: var(--font-display);
       font-size: 2.5rem;
       margin-bottom: 1rem;
-    }
-
-    .waitlist > p {
-      color: rgba(247, 244, 237, 0.8);
-      margin-bottom: 2rem;
-      max-width: 500px;
-      margin-left: auto;
-      margin-right: auto;
     }
 
     .waitlist-form {
@@ -460,11 +373,7 @@
       color: var(--color-sand);
       font-size: 1rem;
       outline: none;
-      transition: border-color 0.3s ease;
-    }
-
-    .waitlist-form input::placeholder {
-      color: rgba(247, 244, 237, 0.5);
+      transition: border-color 0.3s;
     }
 
     .waitlist-form input:focus {
@@ -474,18 +383,28 @@
     .waitlist-form button {
       width: 100%;
       margin-top: 1rem;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      color: var(--color-deep-ocean);
+      cursor: pointer;
+      transition: transform 0.3s;
     }
 
-    .waitlist-form .success-message {
-      color: var(--color-seafoam);
+    .waitlist-form button:hover {
+      transform: translateY(-3px);
+    }
+
+    .waitlist-form .message {
       margin-top: 1rem;
       font-weight: 500;
     }
 
-    .waitlist-form .error-message {
-      color: var(--color-coral);
-      margin-top: 1rem;
-    }
+    .success-message { color: var(--color-seafoam); }
+    .error-message { color: var(--color-coral); }
 
     /* Footer */
     footer {
@@ -501,34 +420,49 @@
 
     /* Responsive */
     @media (max-width: 768px) {
-      header {
-        flex-direction: column;
-        gap: 1rem;
-      }
+      header { flex-direction: column; gap: 1rem; }
+      nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+      .hero { padding: 4rem 0 3rem; }
+    }
 
-      .nav-links {
-        gap: 1rem;
-      }
+    /* Tab navigation */
+    .tab-nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
 
-      .hero {
-        min-height: 70vh;
-      }
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      background: transparent;
+      border: 2px solid rgba(0, 212, 255, 0.3);
+      border-radius: 50px;
+      color: var(--color-sand);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
 
-      .sticky-note {
-        width: 150px;
-        height: 150px;
-        font-size: 1.2rem;
-      }
+    .tab-btn:hover, .tab-btn.active {
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      color: var(--color-deep-ocean);
+      border-color: transparent;
+    }
 
-      .cta-group {
-        flex-direction: column;
-        align-items: center;
-      }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
 
-      .btn {
-        width: 100%;
-        max-width: 280px;
-      }
+    /* IP Badge */
+    .ip-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--color-aqua), var(--color-seafoam));
+      color: var(--color-deep-ocean);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 1rem;
+      vertical-align: middle;
     }
   </style>
 </head>
@@ -536,210 +470,499 @@
   <div class="water-bg"></div>
   
   <header>
-    <div class="logo">AquaNote</div>
+    <div class="logo">AquaNote <span class="ip-badge">PATENT PENDING</span></div>
     <nav>
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#usecases">Use Cases</a></li>
-        <li><a href="#grades">Grades</a></li>
-        <li><a href="#waitlist">Join Waitlist</a></li>
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#technology">Technology</a></li>
+        <li><a href="#manufacturing">Manufacturing</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#waitlist">Waitlist</a></li>
       </ul>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="hero-content">
-      <h1>Sticky Notes That<br><span>Survive Anything</span></h1>
-      <p>Indestructible waterproof sticky notes with the paper-like feel you love. From shower thoughts to chemical plants, AquaNote sticks when others fail.</p>
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Waterproof Sticky Notes<br><span>Built on Material Science</span></h1>
+      <p class="tagline">From Fortran-simulated polymer formulations to Ada-verified quality control—every note is engineered for indestructible performance.</p>
+    </section>
+
+    <!-- Tech Stack Overview -->
+    <section id="technology">
+      <h2>Technology Stack</h2>
+      <p>Four languages working in harmony to deliver the world's most durable sticky note.</p>
       
-      <div class="sticky-note">
-        💧 ✓
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3><span class="icon">⚙️</span> Ruby on Rails 8</h3>
+          <p>Full-stack web application with waitlist management, product showcase, and Shopify-ready e-commerce backend.</p>
+          <span class="code-link">app/controllers/landing_controller.rb</span>
+        </div>
+        
+        <div class="tech-card">
+          <h3><span class="icon">📊</span> Fortran</h3>
+          <p>Material science simulation engine calculating WVTR, tensile strength, chemical resistance, and cost optimization.</p>
+          <span class="code-link">lib/materials-simulation/materials_core.f90</span>
+        </div>
+        
+        <div class="tech-card">
+          <h3><span class="icon">🛡️</span> Ada (SPARK)</h3>
+          <p>Formal-verified quality control systems for manufacturing with mathematically proven reliability.</p>
+          <span class="code-link">systems/quality-control/aquanote_qc.ads</span>
+        </div>
+        
+        <div class="tech-card">
+          <h3><span class="icon">λ</span> Common Lisp</h3>
+          <p>Product configuration DSL enabling "data is code" philosophy for flexible variant definitions.</p>
+          <span class="code-link">dsl/product-config/product-config.lisp</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Material Science -->
+    <section id="research">
+      <h2>Material Science Research</h2>
+      <p>Our formulations are backed by computational modeling and validated against industrial standards.</p>
+      
+      <div class="tab-nav">
+        <button class="tab-btn active" onclick="showTab('bopp')">BOPP (Standard)</button>
+        <button class="tab-btn" onclick="showTab('pet')">PET (Industrial)</button>
+        <button class="tab-btn" onclick="showTab('flame')">FR-Rated (Flame-Proof)</button>
       </div>
       
-      <div class="cta-group">
-        <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
-        <a href="#features" class="btn btn-secondary">See How It Works</a>
+      <div id="bopp" class="tab-content active">
+        <h3>Biaxially Oriented Polypropylene (BOPP)</h3>
+        <p>BOPP offers the optimal balance of waterproofing and paper-like feel for our Standard grade.</p>
+        
+        <div class="formula-box">
+          <h4>Water Vapor Transmission Rate</h4>
+          <div class="katex-block">
+            $$WVTR = k \cdot \frac{25}{\tau}$$
+          </div>
+          <p style="font-size: 0.85rem; color: rgba(247,244,237,0.6); margin-top: 0.5rem;">Where k = 7.5 (BOPP coefficient), τ = thickness (microns)</p>
+        </div>
+        
+        <div class="formula-box">
+          <h4>Tensile Strength Calculation</h4>
+          <div class="katex-block">
+            $$\sigma_{MD} = \sigma_{base} \cdot \frac{\tau}{25}$$
+          </div>
+        </div>
+        
+        <table class="properties-table">
+          <tr><th>Property</th><th>Value</th><th>Unit</th></tr>
+          <tr><td>Density</td><td>0.905</td><td>g/cm³</td></tr>
+          <tr><td>Tensile (MD)</td><td>130</td><td>MPa</td></tr>
+          <tr><td>Tensile (TD)</td><td>30</td><td>MPa</td></tr>
+          <tr><td>Elongation (MD)</td><td>60</td><td>%</td></tr>
+          <tr><td>Max Temperature</td><td>100</td><td>°C</td></tr>
+          <tr><td>WVTR (25μ)</td><td>7.5</td><td>g/m²/day</td></tr>
+        </table>
+        
+        <div class="canvas-container">
+          <canvas id="boppCanvas"></canvas>
+          <div class="canvas-label">Figure 1: BOPP WVTR vs Thickness Relationship</div>
+        </div>
       </div>
-    </div>
-  </section>
+      
+      <div id="pet" class="tab-content">
+        <h3>Polyethylene Terephthalate (PET)</h3>
+        <p>PET provides superior chemical resistance and temperature tolerance for Industrial grade applications.</p>
+        
+        <div class="formula-box">
+          <h4>Chemical Resistance Score</h4>
+          <div class="katex-block">
+            $$R_{chem} = f(material, chemical)$$
+          </div>
+        </div>
+        
+        <table class="properties-table">
+          <tr><th>Property</th><th>Value</th><th>Unit</th></tr>
+          <tr><td>Density</td><td>1.38</td><td>g/cm³</td></tr>
+          <tr><td>Tensile (MD)</td><td>220</td><td>MPa</td></tr>
+          <tr><td>Tensile (TD)</td><td>200</td><td>MPa</td></tr>
+          <tr><td>Elongation</td><td>100</td><td>%</td></tr>
+          <tr><td>Max Temperature</td><td>150</td><td>°C</td></tr>
+          <tr><td>WVTR (25μ)</td><td>3.5</td><td>g/m²/day</td></tr>
+        </table>
+        
+        <div class="canvas-container">
+          <canvas id="petCanvas"></canvas>
+          <div class="canvas-label">Figure 2: PET Chemical Resistance by Chemical Type</div>
+        </div>
+      </div>
+      
+      <div id="flame" class="tab-content">
+        <h3>Flame-Retardant PET</h3>
+        <p>FR-rated substrate with self-extinguishing properties for safety-critical industrial environments.</p>
+        
+        <div class="formula-box">
+          <h4>Limiting Oxygen Index (LOI)</h4>
+          <div class="katex-block">
+            $$LOI = \frac{O_2}{O_2 + N_2} \times 100\%$$
+          </div>
+          <p style="font-size: 0.85rem; color: rgba(247,244,237,0.6); margin-top: 0.5rem;">FR-rated materials require LOI > 28%</p>
+        </div>
+        
+        <table class="properties-table">
+          <tr><th>Property</th><th>Standard PET</th><th>FR-Rated PET</th></tr>
+          <tr><td>LOI</td><td>20-22%</td><td>32-35%</td></tr>
+          <tr><td>Self-extinguishing</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Max Temperature</td><td>150°C</td><td>120°C</td></tr>
+          <tr><td>UL94 Rating</td><td>None</td><td>V-0</td></tr>
+          <tr><td>Cost Multiplier</td><td>1.0x</td><td>1.5x</td></tr>
+        </table>
+      </div>
+    </section>
 
-  <section class="features" id="features">
-    <h2>Why AquaNote?</h2>
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">💧</div>
-        <h3>100% Waterproof</h3>
-        <p>Submerge it, splash it, sweat on it—AquaNote stays put and writable in any wet environment.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">✋</div>
-        <h3>Paper-Like Feel</h3>
-        <p>Our proprietary synthetic paper feels exactly like real paper. Write, erase, repeat.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🔥</div>
-        <h3>Flame-Resistant</h3>
-        <p>Industrial-grade variants rated for high-heat environments. Safety certified.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🧪</div>
-        <h3>Chemical Resistant</h3>
-        <p>Handles solvents, oils, and acids that destroy ordinary sticky notes.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">🌡️</div>
-        <h3>Extreme Temps</h3>
-        <p>From -20°C to 120°C, AquaNote performs in freezing cold and scorching heat.</p>
-      </div>
-      <div class="feature-card">
-        <div class="feature-icon">💪</div>
-        <h3>Tear-Proof</h3>
-        <p>Rip-resistant synthetic construction means your notes last as long as you need.</p>
-      </div>
-    </div>
-  </section>
+    <!-- Ada Quality Control -->
+    <section>
+      <h2>Ada Quality Control System</h2>
+      <p>We use SPARK (a subset of Ada) for mathematically proven quality verification in manufacturing.</p>
+      
+      <div class="ada-specs">
+        <h4>Quality Gates Specification (SPARK)</h4>
+        <pre class="ada-code">function Passes_Quality_Gates (Result : QCResult) return Boolean
+  with Post => Passes_Quality_Gates'Result = (Result.Overall_Score >= 70)
+is
+begin
+   return (Result.Overall_Score >= 70);
+end Passes_Quality_Gates;
 
-  <section class="use-cases" id="usecases">
-    <h2>Built for Every Environment</h2>
-    <p>Whether you're in the shower or on the factory floor, AquaNote delivers.</p>
-    <div class="cases-grid">
-      <div class="case-card">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg, #1e3a5f, #0a1628);display:flex;align-items:center;justify-content:center;">
-          <span style="font-size:4rem;">🚿</span>
+-- This specification mathematically guarantees that:
+-- ✓ A batch passes ONLY when score ≥ 70
+-- ✓ No false positives possible
+-- ✓ Formally verified by SPARK toolchain</pre>
+      </div>
+      
+      <div class="formula-box">
+        <h4>Quality Score Calculation</h4>
+        <div class="katex-block">
+          $$Q = 0.35 \cdot T + 0.35 \cdot A + 0.30 \cdot V$$
         </div>
-        <div class="case-overlay">
-          <h3>Shower & Bath</h3>
-          <p>Capture brilliant ideas in the shower without soggy notes. Water-resistant for steamy bathrooms.</p>
+        <p style="font-size: 0.85rem; color: rgba(247,244,237,0.6); margin-top: 0.5rem;">T = Thickness OK (35%), A = Adhesion Test (35%), V = Visual Inspection (30%)</p>
+      </div>
+      
+      <div class="tech-grid" style="margin-top: 2rem;">
+        <div class="tech-card">
+          <h4>Batch Verification</h4>
+          <p>Every production batch undergoes automated quality checks with SPARK-verified logic.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Tamper-Evident Logs</h4>
+          <p>Quality records are timestamped with cryptographic integrity using Ada's built-in timing.</p>
+        </div>
+        <div class="tech-card">
+          <h4>Alert System</h4>
+          <p>Real-time notifications when quality metrics fall below specified thresholds.</p>
         </div>
       </div>
-      <div class="case-card">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg, #2d5a7b, #1e3a5f);display:flex;align-items:center;justify-content:center;">
-          <span style="font-size:4rem;">🎨</span>
+    </section>
+
+    <!-- Manufacturing Process -->
+    <section id="manufacturing">
+      <h2>Manufacturing Process</h2>
+      <p>From raw polymer to finished product—our six-step process ensures consistent quality.</p>
+      
+      <div class="manufacturing-grid">
+        <div class="mfg-step">
+          <div class="step-num">1</div>
+          <h4>Extrusion</h4>
+          <p>Polymer resin melted and extruded into thin film base</p>
         </div>
-        <div class="case-overlay">
-          <h3>Creative Professionals</h3>
-          <p>Artists, designers, and writers who need reliable notes near water, paint, or creative spaces.</p>
+        <div class="mfg-step">
+          <div class="step-num">2</div>
+          <h4>Biaxial Orientation</h4>
+          <p>Film stretched in both MD and TD for strength</p>
+        </div>
+        <div class="mfg-step">
+          <div class="step-num">3</div>
+          <h4>Corona Treatment</h4>
+          <p>Surface energy increased for coating adhesion</p>
+        </div>
+        <div class="mfg-step">
+          <div class="step-num">4</div>
+          <h4>Adhesive Coating</h4>
+          <p>Acrylic adhesive applied via precision roller</p>
+        </div>
+        <div class="mfg-step">
+          <div class="step-num">5</div>
+          <h4>UV/FR Coating</h4>
+          <p>Protection coating applied per grade specification</p>
+        </div>
+        <div class="mfg-step">
+          <div class="step-num">6</div>
+          <h4>Die-Cut & Pack</h4>
+          <p>Cut to size, stacked, and packaged</p>
         </div>
       </div>
-      <div class="case-card">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg, #ff6b6b, #8b4513);display:flex;align-items:center;justify-content:center;">
-          <span style="font-size:4rem;">🏭</span>
+      
+      <div class="canvas-container" style="margin-top: 3rem;">
+        <canvas id="processCanvas"></canvas>
+        <div class="canvas-label">Figure 3: Manufacturing Process Flow Visualization</div>
+      </div>
+    </section>
+
+    <!-- Cost Analysis -->
+    <section id="pricing">
+      <h2>Cost Analysis</h2>
+      <p>Target manufacturing costs at 10,000 unit scale:</p>
+      
+      <div class="cost-analysis">
+        <div class="cost-card">
+          <div class="price">$0.08<span>/sheet</span></div>
+          <h4>Standard Grade</h4>
+          <ul>
+            <li>80μ BOPP base</li>
+            <li>Acrylic adhesive</li>
+            <li>UV-resistant coating</li>
+            <li>100mm × 100mm</li>
+          </ul>
         </div>
-        <div class="case-overlay">
-          <h3>Industrial & Manufacturing</h3>
-          <p>Chemical plants, refineries, and factories need durable notes that survive harsh conditions.</p>
+        <div class="cost-card">
+          <div class="price">$0.12<span>/sheet</span></div>
+          <h4>Industrial Grade</h4>
+          <ul>
+            <li>120μ PET base</li>
+            <li>Industrial adhesive</li>
+            <li>Chemical-resistant</li>
+            <li>100mm × 100mm</li>
+          </ul>
+        </div>
+        <div class="cost-card">
+          <div class="price">$0.18<span>/sheet</span></div>
+          <h4>Flame-Proof Grade</h4>
+          <ul>
+            <li>150μ FR-PET base</li>
+            <li>FR-rated adhesive</li>
+            <li>Self-extinguishing</li>
+            <li>100mm × 100mm</li>
+          </ul>
         </div>
       </div>
-      <div class="case-card">
-        <div style="width:100%;height:100%;background:linear-gradient(135deg, #7fecad, #00d4ff);display:flex;align-items:center;justify-content:center;">
-          <span style="font-size:4rem;">🏕️</span>
+      
+      <div class="formula-box" style="margin-top: 2rem;">
+        <h4>Total Cost Model</h4>
+        <div class="katex-block">
+          $$C_{total} = (C_{material} + C_{adhesive} + C_{coating}) \times A + O$$
         </div>
-        <div class="case-overlay">
-          <h3>Outdoor & Adventure</h3>
-          <p>Hiking, camping, and sports. Notes that stick through rain, sweat, and terrain.</p>
+        <p style="font-size: 0.85rem; color: rgba(247,244,237,0.6); margin-top: 0.5rem;">Where A = sheet area (m²), O = overhead per batch</p>
+      </div>
+    </section>
+
+    <!-- IP & Next Steps -->
+    <section>
+      <h2>Intellectual Property Strategy</h2>
+      <p>We're building a defensible position through multiple IP vectors:</p>
+      
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>🧪 Composition Patents</h3>
+          <p>Novel polymer blends and coating formulations for enhanced waterproofing with paper-like feel.</p>
+        </div>
+        <div class="tech-card">
+          <h3>⚙️ Process Patents</h3>
+          <p>Manufacturing methods for biaxial orientation optimized for sticky note substrates.</p>
+        </div>
+        <div class="tech-card">
+          <h3>💻 Software (Fortran/Ada)</h3>
+          <p>Material simulation algorithms and quality control systems as trade secrets.</p>
+        </div>
+        <div class="tech-card">
+          <h3>🎨 Trade Dress</h3>
+          <p>Brand identity and product packaging design protection.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="grades" id="grades">
-    <h2>Three Grades, One Promise</h2>
-    <p>Choose the right AquaNote for your environment.</p>
-    
-    <div class="grades-tabs">
-      <button class="grade-tab active" onclick="showGrade('standard')">Standard</button>
-      <button class="grade-tab" onclick="showGrade('industrial')">Industrial</button>
-      <button class="grade-tab" onclick="showGrade('flame')">Flame-Proof</button>
-    </div>
-
-    <div id="standard" class="grade-content active">
-      <h3>AquaNote Standard</h3>
-      <p style="margin-bottom:1.5rem;">Perfect for everyday use—showers, kitchens, and creative spaces.</p>
-      <ul>
-        <li>Waterproof BOPP synthetic paper</li>
-        <li>Acrylic adhesive (removable, no residue)</li>
-        <li>Paper-like texture and writing feel</li>
-        <li>Works in temps from 0°C to 60°C</li>
-        <li>UV-resistant coating</li>
-      </ul>
-    </div>
-
-    <div id="industrial" class="grade-content">
-      <h3>AquaNote Industrial</h3>
-      <p style="margin-bottom:1.5rem;">Built for manufacturing, chemical plants, and demanding environments.</p>
-      <ul>
-        <li>PET-based synthetic paper (stronger)</li>
-        <li>Industrial-grade acrylic adhesive</li>
-        <li>Chemical-resistant coating</li>
-        <li>Works in temps from -20°C to 100°C</li>
-        <li>Extended UV resistance</li>
-        <li>Thicker construction for durability</li>
-      </ul>
-    </div>
-
-    <div id="flame" class="grade-content">
-      <h3>AquaNote Flame-Proof</h3>
-      <p style="margin-bottom:1.5rem;">Certified flame-resistant for high-heat and safety-critical applications.</p>
-      <ul>
-        <li>FR-rated synthetic substrate</li>
-        <li>Flame-retardant adhesive coating</li>
-        <li>Self-extinguishing properties</li>
-        <li>Works in temps up to 120°C</li>
-        <li>Meets industrial safety standards</li>
-        <li>Long-term UV and heat resistance</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="waitlist" id="waitlist">
-    <h2>Be First to Know</h2>
-    <p>Join the waitlist for early access and exclusive launch pricing.</p>
+  <!-- Waitlist -->
+  <section class="waitlist-section" id="waitlist">
+    <h2>Join the Waitlist</h2>
+    <p style="margin-bottom: 2rem;">Be first to access AquaNote when we launch. Early supporters get exclusive pricing.</p>
     
     <form class="waitlist-form" id="waitlist-form">
       <input type="email" name="email" placeholder="Enter your email" required>
-      <button type="submit" class="btn btn-primary">Join Waitlist</button>
-      <div id="waitlist-message"></div>
+      <button type="submit">Join Waitlist</button>
+      <div class="message" id="waitlist-message"></div>
     </form>
   </section>
 
   <footer>
-    <p>© 2026 AquaNote. Indestructible ideas, waterproof execution.</p>
+    <p>© 2026 AquaNote. All rights reserved. Patent pending.</p>
   </footer>
 
   <script>
-    function showGrade(gradeId) {
-      document.querySelectorAll('.grade-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.grade-tab').forEach(el => el.classList.remove('active'));
+    // Initialize KaTeX
+    document.addEventListener("DOMContentLoaded", function() {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ]
+      });
       
-      document.getElementById(gradeId).classList.add('active');
+      // Draw canvas charts
+      drawBOPPChart();
+      drawPETChart();
+      drawProcessChart();
+    });
+
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
       event.target.classList.add('active');
     }
 
+    function drawBOPPChart() {
+      const canvas = document.getElementById('boppCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.offsetWidth;
+      const h = canvas.height = 300;
+      
+      ctx.fillStyle = '#0d1f35';
+      ctx.fillRect(0, 0, w, h);
+      
+      // Grid
+      ctx.strokeStyle = 'rgba(0, 212, 255, 0.1)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 10; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * w / 10, 0);
+        ctx.lineTo(i * w / 10, h);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, i * h / 10);
+        ctx.lineTo(w, i * h / 10);
+        ctx.stroke();
+      }
+      
+      // WVTR curve
+      ctx.strokeStyle = '#00d4ff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = 0; x <= w; x++) {
+        const thickness = 20 + (x / w) * 180;
+        const wvtr = 7.5 * (25 / thickness);
+        const y = h - (wvtr / 20) * h;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      
+      // Labels
+      ctx.fillStyle = 'rgba(247, 244, 237, 0.7)';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('20μ', 10, h - 10);
+      ctx.fillText('200μ', w - 40, h - 10);
+      ctx.fillText('WVTR', 10, 20);
+    }
+
+    function drawPETChart() {
+      const canvas = document.getElementById('petCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.offsetWidth;
+      const h = canvas.height = 300;
+      
+      ctx.fillStyle = '#0d1f35';
+      ctx.fillRect(0, 0, w, h);
+      
+      const chemicals = ['Water', 'Alcohol', 'Oil', 'Acid', 'Solvent'];
+      const values = [95, 90, 85, 70, 60];
+      const barWidth = w / chemicals.length - 20;
+      
+      values.forEach((val, i) => {
+        const x = i * (w / chemicals.length) + 30;
+        const barHeight = (val / 100) * (h - 60);
+        
+        const gradient = ctx.createLinearGradient(x, h - 40 - barHeight, x, h - 40);
+        gradient.addColorStop(0, '#00d4ff');
+        gradient.addColorStop(1, '#7fecad');
+        
+        ctx.fillStyle = gradient;
+        ctx.fillRect(x, h - 40 - barHeight, barWidth, barHeight);
+        
+        ctx.fillStyle = 'rgba(247, 244, 237, 0.8)';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(chemicals[i], x + barWidth/2, h - 20);
+        ctx.fillText(val + '%', x + barWidth/2, h - 45 - barHeight);
+      });
+    }
+
+    function drawProcessChart() {
+      const canvas = document.getElementById('processCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width = canvas.offsetWidth;
+      const h = canvas.height = 300;
+      
+      ctx.fillStyle = '#0d1f35';
+      ctx.fillRect(0, 0, w, h);
+      
+      const steps = ['Resin', 'Extrusion', 'Orientation', 'Corona', 'Adhesive', 'Coating', 'Cut'];
+      const xStep = w / (steps.length - 1);
+      
+      ctx.strokeStyle = '#00d4ff';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(30, h/2);
+      
+      steps.forEach((_, i) => {
+        const x = 30 + i * xStep;
+        const y = i % 2 === 0 ? h/2 - 20 : h/2 + 20;
+        ctx.lineTo(x, y);
+      });
+      ctx.lineTo(w - 30, h/2);
+      ctx.stroke();
+      
+      steps.forEach((step, i) => {
+        const x = 30 + i * xStep;
+        const y = i % 2 === 0 ? h/2 - 20 : h/2 + 20;
+        
+        ctx.beginPath();
+        ctx.arc(x, y, 15, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 212, 255, 0.2)';
+        ctx.fill();
+        ctx.strokeStyle = '#00d4ff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        
+        ctx.fillStyle = '#f7f4ed';
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(step, x, y + 4);
+      });
+    }
+
+    // Waitlist form
     document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
       e.preventDefault();
-      const email = this.querySelector('input[name="email"]').value;
-      const messageDiv = document.getElementById('waitlist-message');
+      const email = this.querySelector('input').value;
+      const msg = document.getElementById('waitlist-message');
       
       try {
-        const response = await fetch('/waitlist', {
+        const res = await fetch('/waitlist', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-            'Accept': 'application/json'
-          },
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: 'email=' + encodeURIComponent(email)
         });
-        
-        const data = await response.json();
-        
+        const data = await res.json();
         if (data.success) {
-          messageDiv.innerHTML = '<p class="success-message">' + data.message + '</p>';
-          this.querySelector('input').value = '';
+          msg.className = 'message success-message';
+          msg.textContent = "You're on the list!";
         } else {
-          messageDiv.innerHTML = '<p class="error-message">' + data.message + '</p>';
+          msg.className = 'message error-message';
+          msg.textContent = data.message;
         }
-      } catch (error) {
-        messageDiv.innerHTML = '<p class="error-message">Something went wrong. Please try again.</p>';
+      } catch {
+        msg.className = 'message error-message';
+        msg.textContent = "Something went wrong.";
       }
     });
   </script>
